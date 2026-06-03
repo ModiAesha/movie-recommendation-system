@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMatch — Movie Recommender</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">CineMatch</div>
+    <div class="nav-copy">Find your next favorite movie with intelligent recommendations.</div>
+  </nav>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-text">
+        <p class="eyebrow">Movie Discovery</p>
+        <h1>Find movie recommendations based on the film you love.</h1>
+        <p class="subtitle">Type the movie name, choose from live suggestions, and get instant recommendations with ratings and match confidence.</p>
+      </div>
+
+      <div class="search-panel">
+        <div class="search-input-group">
+          <label for="movieSearch">Search movie</label>
+          <input id="movieSearch" type="text" placeholder="Search by title..." autocomplete="off" />
+          <ul id="suggestions" class="suggestions-list"></ul>
+        </div>
+
+        <div class="actions-row">
+          <button id="searchButton" onclick="getRecommendations()">Get Recommendations</button>
+          <span class="hint">Try: The Godfather, Inception, Interstellar</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="loading" class="loading" style="display:none">
+      <span class="loading-dot"></span>
+      Finding the best matches...
+    </div>
+
+    <section id="results" class="results-section" style="display:none">
+      <div class="results-header">
+        <div>
+          <p class="results-subtitle">Recommended for</p>
+          <h2 id="results-title"></h2>
+        </div>
+      </div>
+      <div class="movie-grid" id="movie-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const movieTitles = {{ movies | tojson | safe }};
+  </script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
