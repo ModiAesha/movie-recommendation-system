@@ -1,0 +1,4 @@
+Flask==3.0.3
+Pandas==2.2.3
+NumPy==1.26.4
+Scikit-learn==1.8.0
