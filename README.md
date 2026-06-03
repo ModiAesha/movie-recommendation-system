@@ -1,6 +1,11 @@
 # 🎬 CineMatch — Movie Recommendation System
 
-A content-based movie recommendation system that suggests similar movies based on your selection.
+A content-based movie recommendation system that suggests 
+similar movies based on your selection.
+
+Model trained on TMDB 5000 Movie Dataset using Google Colab.
+Generates movies.pkl and similarity.pkl files which are used 
+by the Flask app for recommendations.
 
 ---
 
